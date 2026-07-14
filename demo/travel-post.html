@@ -1,0 +1,392 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>48 Hours in Kyoto: A First-Timer's Guide — WanderWell</title>
+  <meta name="description" content="Make the most of 48 hours in Kyoto with this practical first-timer's itinerary covering temples, food, and hidden gems." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #faf9f6;
+      color: #1a1a1a;
+      line-height: 1.75;
+    }
+
+    /* Nav clutter */
+    nav {
+      background: #fff;
+      border-bottom: 1px solid #eee;
+      padding: 0 32px;
+      height: 60px;
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo { font-size: 20px; font-weight: 700; color: #2d6a4f; text-decoration: none; font-family: sans-serif; }
+    nav a { color: #777; text-decoration: none; font-size: 14px; font-family: sans-serif; }
+    .nav-right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+    .sub-btn { background: #2d6a4f; color: #fff; border: none; padding: 7px 16px; border-radius: 20px; font-size: 13px; cursor: pointer; font-family: sans-serif; }
+
+    /* Breadcrumb clutter */
+    .breadcrumb {
+      background: #f5f5f0;
+      padding: 10px 32px;
+      font-size: 12px;
+      color: #999;
+      font-family: sans-serif;
+    }
+    .breadcrumb a { color: #999; text-decoration: none; }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* Layout */
+    .page-wrapper {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      display: grid;
+      grid-template-columns: 1fr 260px;
+      gap: 56px;
+    }
+
+    /* Article */
+    article { min-width: 0; }
+
+    .category-tag {
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #2d6a4f;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: clamp(28px, 4vw, 42px); line-height: 1.15; margin-bottom: 18px; color: #111; }
+
+    .lede {
+      font-size: 18px;
+      color: #555;
+      font-style: italic;
+      margin-bottom: 20px;
+      border-left: 3px solid #2d6a4f;
+      padding-left: 16px;
+    }
+
+    .byline {
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #888;
+      margin-bottom: 28px;
+      display: flex;
+      gap: 8px;
+      align-items: center;
+    }
+    .byline-dot { color: #ccc; }
+
+    .hero-image {
+      width: 100%;
+      height: 320px;
+      background: linear-gradient(160deg, #2d6a4f 0%, #52b788 40%, #95d5b2 100%);
+      border-radius: 14px;
+      margin-bottom: 36px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.4);
+      font-size: 13px;
+      font-family: sans-serif;
+    }
+
+    h2 { font-size: 24px; color: #111; margin: 36px 0 14px; }
+    h3 { font-size: 19px; color: #333; margin: 24px 0 10px; }
+    p { font-size: 17px; margin-bottom: 18px; }
+
+    .info-box {
+      background: #f0faf4;
+      border: 1px solid #b7e4c7;
+      border-radius: 10px;
+      padding: 16px 20px;
+      margin: 24px 0;
+      font-family: sans-serif;
+      font-size: 14px;
+    }
+    .info-box strong { display: block; color: #2d6a4f; margin-bottom: 6px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; }
+
+    .restaurant-card {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 16px 18px;
+      margin: 16px 0;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .restaurant-icon {
+      width: 40px; height: 40px;
+      background: linear-gradient(135deg, #2d6a4f, #52b788);
+      border-radius: 8px;
+      flex-shrink: 0;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 18px;
+    }
+    .restaurant-info { font-size: 13px; color: #555; line-height: 1.5; font-family: sans-serif; }
+    .restaurant-info strong { color: #111; font-size: 15px; display: block; margin-bottom: 2px; }
+
+    /* Sidebar */
+    aside { font-family: sans-serif; }
+    .sw {
+      background: #fff;
+      border: 1px solid #eee;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .sw h3 { font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 14px; }
+    .sw ul { list-style: none; }
+    .sw ul li { padding: 8px 0; border-bottom: 1px solid #f5f5f5; font-size: 13px; color: #555; cursor: pointer; }
+    .sw ul li:hover { color: #2d6a4f; }
+    .ad { background: #f5f5f0; border-radius: 10px; height: 220px; display: flex; align-items: center; justify-content: center; color: #ccc; font-size: 12px; border: 1px dashed #ddd; }
+
+    /* Tags clutter */
+    .tags { margin: 32px 0 0; display: flex; flex-wrap: wrap; gap: 8px; }
+    .tags a { font-family: sans-serif; font-size: 12px; color: #666; background: #f0f0ee; padding: 4px 12px; border-radius: 20px; text-decoration: none; }
+    .tags a:hover { background: #e0f4e8; color: #2d6a4f; }
+
+    /* Comments */
+    .comments { margin-top: 48px; padding-top: 32px; border-top: 1px solid #eee; font-family: sans-serif; }
+    .comments h2 { font-size: 20px; margin-bottom: 20px; }
+    .cmt { display: flex; gap: 12px; margin-bottom: 20px; }
+    .cmt-av { width: 34px; height: 34px; border-radius: 50%; background: #d8f3dc; flex-shrink: 0; }
+    .cmt-body { font-size: 13px; color: #666; line-height: 1.6; }
+    .cmt-meta { font-size: 11px; color: #aaa; margin-bottom: 4px; }
+
+    footer {
+      background: #1a2e22;
+      color: #7a9e8a;
+      text-align: center;
+      padding: 24px;
+      font-family: sans-serif;
+      font-size: 13px;
+      margin-top: 64px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">WanderWell</a>
+    <a href="#">Asia</a>
+    <a href="#">Europe</a>
+    <a href="#">Americas</a>
+    <a href="#">Tips & Guides</a>
+    <div class="nav-right">
+      <a href="#">Log in</a>
+      <button class="sub-btn">Get the app</button>
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="#">Home</a><span>›</span>
+    <a href="#">Asia</a><span>›</span>
+    <a href="#">Japan</a><span>›</span>
+    Kyoto
+  </div>
+
+  <div class="page-wrapper">
+    <main>
+      <article>
+        <div class="category-tag">Japan · City Guide</div>
+        <h1>48 Hours in Kyoto: A First-Timer's Complete Guide</h1>
+        <p class="lede">
+          Two days isn't much time, but Kyoto rewards even brief visits with extraordinary
+          depth — if you plan carefully.
+        </p>
+        <div class="byline">
+          <strong>Marcus Okonkwo</strong>
+          <span class="byline-dot">·</span>
+          June 3, 2025
+          <span class="byline-dot">·</span>
+          9 min read
+        </div>
+
+        <div class="hero-image">[ Fushimi Inari torii gates hero image ]</div>
+
+        <p>
+          I've been to Kyoto four times. The first visit I did everything wrong: I tried to see
+          twelve temples in a day, ate at the first tourist restaurant I spotted near the station,
+          and left feeling like I'd seen the postcard version of the city rather than the place
+          itself. This guide is what I wish someone had handed me that first morning.
+        </p>
+
+        <div class="info-box">
+          <strong>Quick Facts</strong>
+          Best time to visit: March–April (cherry blossoms) or November (autumn leaves). 
+          Getting there: 75-minute Shinkansen from Tokyo (Hikari or Nozomi). 
+          Getting around: Buses and subway cover most sights; rent a bicycle for Arashiyama.
+          Language: English signage is good at major sights; translation apps fill the gaps.
+        </div>
+
+        <h2>Day 1: East Kyoto — Gion, Higashiyama & Fushimi</h2>
+
+        <h3>Morning: Fushimi Inari (arrive by 7am)</h3>
+        <p>
+          The thousand torii gates of Fushimi Inari Taisha are one of Japan's most photographed
+          sights — and most tourists see them for fifteen minutes at 10am. Arrive before 7am and
+          you'll walk the first kilometer almost alone. The full mountain loop takes two hours;
+          even going halfway up (to Yotsutsuji intersection) rewards you with sweeping views over
+          the city.
+        </p>
+        <p>
+          Practical note: Fushimi Inari is a 10-minute walk from Inari Station on the JR Nara
+          Line, or an 80-yen local train from Kyoto Station. The shrine never closes and has no
+          admission fee.
+        </p>
+
+        <h3>Afternoon: Higashiyama & Gion</h3>
+        <p>
+          By mid-morning, make your way north along Higashiyama — the preserved wooden townhouse
+          district that runs below the hills. Ninenzaka and Sannenzaka are the most photographed
+          lanes, but continue north past Yasaka Pagoda into Maruyama Park. If you're visiting in
+          late afternoon, cut through Gion — you may spot a maiko (apprentice geisha) heading to
+          an evening engagement, though they increasingly avoid crowded streets.
+        </p>
+        <p>
+          Kiyomizudera Temple, set into the hillside with its famous wooden stage, is best visited
+          late afternoon when the light turns golden. Admission is 500 yen. Skip it if your second
+          day includes Arashiyama — the views are comparable and Arashiyama is less crowded.
+        </p>
+
+        <div class="restaurant-card">
+          <div class="restaurant-icon">🍜</div>
+          <div class="restaurant-info">
+            <strong>Dinner: Ippudo Ramen, Kawaramachi</strong>
+            A branch of the famous Fukuoka chain — long queues, worth every minute. The shiromaru
+            classic (white tonkotsu broth) is the move. Open until 11pm.
+          </div>
+        </div>
+
+        <h2>Day 2: Northwest — Arashiyama & Kinkakuji</h2>
+
+        <h3>Morning: Arashiyama Bamboo Grove</h3>
+        <p>
+          The Arashiyama Bamboo Grove genuinely looks like a fantasy painting. The path is short
+          — about 500 meters — but the sound of wind moving through dense bamboo is unlike anything
+          else. Go before 8am. Afterward, explore Tenryuji Garden (600 yen, UNESCO-listed, worth it
+          for the Sogenchi Pond garden) and walk along the Oi River for views of houseboats and
+          cormorant fishermen.
+        </p>
+
+        <h3>Afternoon: Kinkakuji (Golden Pavilion)</h3>
+        <p>
+          Kinkakuji is unavoidable for first-timers and deservedly so. The three-story pavilion
+          covered in gold leaf, reflected in Kyoko-chi Pond, looks almost artificially perfect —
+          the surprise is that it actually does in real life. The grounds take 30-40 minutes;
+          admission is 500 yen. Go right when it opens at 9am or after 3pm when tour groups thin.
+        </p>
+
+        <div class="restaurant-card">
+          <div class="restaurant-icon">🍱</div>
+          <div class="restaurant-info">
+            <strong>Lunch: Nishiki Market</strong>
+            Kyoto's "kitchen" — a narrow 400-meter covered arcade packed with pickles, tofu,
+            fresh yuba, and grilled skewers. Not a sit-down meal — it's a progressive lunch
+            eaten standing at stalls.
+          </div>
+        </div>
+
+        <h2>Practical Tips That Actually Matter</h2>
+        <p>
+          Buy an IC card (Suica or ICOCA) at any major JR station and top it up. You'll use it for
+          buses, trains, convenience stores, and vending machines. Don't rely on cash from ATMs at
+          banks — 7-Eleven and Japan Post ATMs reliably accept foreign cards.
+        </p>
+        <p>
+          Book accommodation on the east side of Kyoto (Higashiyama or Gion) if budget allows —
+          you'll walk to the best sights without needing transit. Capsule hotels near Kyoto Station
+          are clean and cheap but add 30 minutes of transit to every morning.
+        </p>
+        <p>
+          Finally: the etiquette that matters most. Don't eat while walking (use the designated
+          eating areas near market stalls). Bow slightly when a shopkeeper bows to you. Don't stick
+          chopsticks upright in a rice bowl. These aren't tricks to avoid embarrassment — they're
+          how you participate in a culture that genuinely values courtesy, and the locals notice.
+        </p>
+
+        <div class="tags">
+          <a href="#">Japan</a>
+          <a href="#">Kyoto</a>
+          <a href="#">Asia Travel</a>
+          <a href="#">City Guides</a>
+          <a href="#">Budget Travel</a>
+          <a href="#">Food</a>
+        </div>
+
+        <div class="comments">
+          <h2>8 Comments</h2>
+          <div class="cmt">
+            <div class="cmt-av"></div>
+            <div>
+              <div class="cmt-meta">@traveller_yuki · 2 days ago</div>
+              <div class="cmt-body">The tip about arriving at Fushimi Inari before 7am changed my last trip. 100% accurate!</div>
+            </div>
+          </div>
+          <div class="cmt">
+            <div class="cmt-av"></div>
+            <div>
+              <div class="cmt-meta">@nomadic_pete · 3 days ago</div>
+              <div class="cmt-body">Great guide. I'd add Philosopher's Path for cherry blossom season — worth the detour.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <aside>
+      <div class="sw">
+        <h3>Popular Destinations</h3>
+        <ul>
+          <li>Tokyo in 5 Days</li>
+          <li>Bali on a Budget</li>
+          <li>Vietnam: North to South</li>
+          <li>Seoul Food Guide</li>
+        </ul>
+      </div>
+      <div class="sw">
+        <h3>Newsletter</h3>
+        <p style="font-size:13px;color:#777;margin-bottom:12px;">Weekly travel inspiration, directly to your inbox.</p>
+        <input type="email" placeholder="Email address" style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;margin-bottom:8px;" />
+        <button style="width:100%;background:#2d6a4f;color:#fff;border:none;padding:9px;border-radius:6px;font-size:13px;cursor:pointer;">Subscribe</button>
+      </div>
+      <div class="ad">Advertisement</div>
+      <div class="sw" style="margin-top:20px;">
+        <h3>Related Posts</h3>
+        <ul>
+          <li>Osaka vs Kyoto: Which Is Right for You?</li>
+          <li>The JR Pass: Is It Worth It in 2025?</li>
+          <li>Best Ryokan Experiences Under $150/Night</li>
+        </ul>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    © 2025 WanderWell · <a href="#" style="color:#95d5b2;">Privacy</a> · <a href="#" style="color:#95d5b2;">Advertise</a>
+  </footer>
+
+  <!-- ✅ PageSummarizer Widget Embed -->
+  <script
+    src="../widget/summarizer.js"
+    data-api-key="demo"
+    data-api-url="http://localhost:8080"
+    async>
+  </script>
+
+</body>
+</html>

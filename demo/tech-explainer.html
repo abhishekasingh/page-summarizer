@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>How Large Language Models Actually Work — TechDive</title>
+  <meta name="description" content="A clear, jargon-light explainer on transformer architecture, tokenization, and why LLMs sometimes hallucinate." />
+  <style>
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #f9f7f4;
+      color: #222;
+      line-height: 1.7;
+    }
+
+    /* ── Navigation clutter (boilerplate for extraction to filter) ── */
+    nav {
+      background: #1a1a2e;
+      padding: 0 24px;
+      display: flex;
+      align-items: center;
+      height: 56px;
+      gap: 32px;
+    }
+    nav .logo { color: #fff; font-size: 18px; font-weight: 700; text-decoration: none; }
+    nav a { color: #aaa; text-decoration: none; font-size: 14px; font-family: sans-serif; }
+    nav a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+    .nav-btn {
+      background: #6c63ff; color: #fff; border: none; border-radius: 6px;
+      padding: 6px 14px; font-size: 13px; cursor: pointer; font-family: sans-serif;
+    }
+
+    /* ── Layout ── */
+    .page-wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px;
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 48px;
+    }
+
+    /* ── Article ── */
+    article { min-width: 0; }
+
+    .tag {
+      display: inline-block;
+      background: #6c63ff;
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 3px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+      font-family: sans-serif;
+    }
+
+    h1 {
+      font-size: clamp(26px, 4vw, 40px);
+      line-height: 1.2;
+      font-weight: 700;
+      color: #111;
+      margin-bottom: 16px;
+    }
+
+    .byline {
+      font-size: 13px;
+      color: #777;
+      margin-bottom: 24px;
+      font-family: sans-serif;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .byline .avatar {
+      width: 32px; height: 32px;
+      background: linear-gradient(135deg, #6c63ff, #48cfad);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      color: #fff; font-size: 13px; font-weight: 700; font-family: sans-serif;
+    }
+
+    .hero-image {
+      width: 100%;
+      height: 280px;
+      background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+      border-radius: 12px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.3);
+      font-size: 13px;
+      font-family: sans-serif;
+    }
+
+    h2 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #111;
+      margin: 32px 0 12px;
+    }
+
+    p { margin-bottom: 18px; font-size: 17px; }
+
+    blockquote {
+      border-left: 4px solid #6c63ff;
+      padding: 12px 20px;
+      margin: 24px 0;
+      background: #f0effe;
+      border-radius: 0 8px 8px 0;
+      font-style: italic;
+      color: #444;
+    }
+
+    code {
+      background: #eee;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-size: 14px;
+      font-family: monospace;
+    }
+
+    /* ── Sidebar clutter ── */
+    aside {
+      font-family: sans-serif;
+    }
+    .sidebar-widget {
+      background: #fff;
+      border: 1px solid #e5e5e5;
+      border-radius: 10px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .sidebar-widget h3 {
+      font-size: 13px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #999;
+      margin-bottom: 14px;
+    }
+    .sidebar-widget ul { list-style: none; }
+    .sidebar-widget ul li {
+      padding: 8px 0;
+      border-bottom: 1px solid #f0f0f0;
+      font-size: 13px;
+      color: #444;
+      cursor: pointer;
+    }
+    .sidebar-widget ul li:hover { color: #6c63ff; }
+    .ad-placeholder {
+      background: linear-gradient(135deg, #f0f0f0, #e8e8e8);
+      border-radius: 10px;
+      height: 250px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #bbb;
+      font-size: 12px;
+      border: 1px dashed #ddd;
+    }
+
+    /* ── Comments section clutter ── */
+    .comments-section {
+      margin-top: 48px;
+      padding-top: 32px;
+      border-top: 1px solid #e5e5e5;
+      font-family: sans-serif;
+    }
+    .comments-section h2 { font-size: 20px; margin-bottom: 20px; }
+    .comment {
+      display: flex; gap: 12px; margin-bottom: 20px;
+    }
+    .comment-avatar {
+      width: 36px; height: 36px;
+      background: #e5e5e5;
+      border-radius: 50%; flex-shrink: 0;
+    }
+    .comment-body { font-size: 13px; color: #555; line-height: 1.6; }
+    .comment-meta { font-size: 11px; color: #aaa; margin-bottom: 4px; }
+
+    /* ── Footer ── */
+    footer {
+      background: #1a1a2e;
+      color: #aaa;
+      text-align: center;
+      padding: 24px;
+      font-family: sans-serif;
+      font-size: 13px;
+      margin-top: 60px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- NAV CLUTTER — widget should filter this out -->
+  <nav>
+    <a href="#" class="logo">TechDive</a>
+    <a href="#">AI</a>
+    <a href="#">Cloud</a>
+    <a href="#">Dev Tools</a>
+    <a href="#">Startups</a>
+    <div class="nav-right">
+      <a href="#">Sign in</a>
+      <button class="nav-btn">Subscribe</button>
+    </div>
+  </nav>
+
+  <div class="page-wrapper">
+    <!-- MAIN ARTICLE CONTENT -->
+    <main>
+      <article>
+        <span class="tag">AI Explainer</span>
+        <h1>How Large Language Models Actually Work</h1>
+
+        <div class="byline">
+          <div class="avatar">SW</div>
+          <div>
+            <strong>Sarah Wei</strong> · 8 min read · June 14, 2025
+          </div>
+        </div>
+
+        <div class="hero-image">[ Article hero image placeholder ]</div>
+
+        <p>
+          If you've used ChatGPT, Gemini, or Claude, you've interacted with a large language model.
+          But beneath the chat interface is a surprisingly elegant piece of mathematics. This article
+          strips away the buzzwords and explains, clearly and concretely, how these systems are built
+          and why they sometimes fail in ways that still surprise their creators.
+        </p>
+
+        <h2>Start With Prediction, Not Understanding</h2>
+
+        <p>
+          At its core, a language model does one thing: given a sequence of words, it predicts the
+          next word. That's it. Everything you've seen these models do — write code, explain quantum
+          physics, draft legal clauses — emerges from this single, humble objective applied at
+          enormous scale.
+        </p>
+
+        <p>
+          The training process works on text from the internet, books, and code repositories. The
+          model sees the sentence <em>"The capital of France is"</em> and learns, over billions of
+          such examples, that <em>"Paris"</em> should follow with high probability. Through enough
+          examples, patterns far subtler than geography emerge — reasoning patterns, stylistic
+          conventions, even something resembling logical deduction.
+        </p>
+
+        <h2>Transformers: The Architecture That Changed Everything</h2>
+
+        <p>
+          The specific architecture underlying virtually all modern LLMs is the transformer,
+          introduced in the landmark 2017 paper <em>"Attention Is All You Need."</em> Before
+          transformers, language models processed text sequentially, word by word, like reading
+          a sentence left to right and never being able to look back. Transformers shattered that
+          constraint.
+        </p>
+
+        <p>
+          The key innovation is the <strong>self-attention mechanism</strong>. When processing the
+          word "bank" in a sentence, self-attention lets the model simultaneously weigh every other
+          word in context — <em>"river bank"</em> versus <em>"savings bank"</em> — and resolve
+          the meaning without a rigid left-to-right rule. This is computed in parallel across all
+          positions, which is why modern GPUs and TPUs are so well-suited to training these models:
+          the operation maps beautifully onto matrix multiplication.
+        </p>
+
+        <blockquote>
+          "The transformer's core insight was that relationships between words don't respect distance.
+          'The trophy didn't fit in the suitcase because it was too big' requires the model to connect
+          'it' to 'trophy,' skipping over several intervening words."
+        </blockquote>
+
+        <h2>Tokenization: The Model Doesn't See Words</h2>
+
+        <p>
+          Here's a detail that surprises many people: LLMs don't process words. They process
+          <strong>tokens</strong> — chunks of text that might be a whole word, a syllable, or a
+          common prefix like <code>un-</code>. The vocabulary is typically 30,000–100,000 tokens,
+          chosen to balance coverage and efficiency using an algorithm called Byte Pair Encoding (BPE).
+        </p>
+
+        <p>
+          This is why models sometimes struggle with character counting ("how many Rs in 'strawberry'?")
+          or unusual proper nouns — the tokenizer may split them in unintuitive ways that obscure the
+          answer. It's a design tradeoff, not a fundamental limitation of neural networks.
+        </p>
+
+        <h2>Hallucination: Confidence Without Truth</h2>
+
+        <p>
+          One of the most discussed failure modes is hallucination — the model confidently asserting
+          false facts. The mechanism is easy to understand once you know how prediction works.
+          The model isn't retrieving facts from a database; it's generating the statistically most
+          plausible continuation of text. If the training data contains errors, or if the model is
+          asked about a topic for which it has sparse, ambiguous training signal, it will generate
+          text that <em>sounds</em> correct rather than text that <em>is</em> correct.
+        </p>
+
+        <p>
+          Techniques like Retrieval-Augmented Generation (RAG) address this by grounding responses
+          in retrieved documents. But they don't eliminate hallucination — they reduce its surface
+          area by giving the model more accurate context to work from.
+        </p>
+
+        <h2>Scale Changes Everything (And Costs a Fortune)</h2>
+
+        <p>
+          One of the most empirically established results in deep learning is that performance on
+          language tasks scales predictably with three factors: the number of model parameters, the
+          amount of training data, and the amount of compute. This relationship, known as neural
+          scaling laws, means that making a model twice as big and training it on twice as much data
+          reliably improves performance across a wide range of tasks — without changing the
+          architecture at all.
+        </p>
+
+        <p>
+          GPT-4 is estimated to have over a trillion parameters. Training runs for frontier models
+          now cost tens of millions of dollars. This creates enormous barriers to entry, which is
+          why open-source models (Llama, Mistral, Gemma) focus on efficiency — matching the
+          capability of larger models at a fraction of the parameter count.
+        </p>
+
+        <h2>What Comes Next</h2>
+
+        <p>
+          The current frontier involves teaching models to reason more deliberately — Chain-of-Thought
+          prompting, verifier-guided search, and reinforcement learning from human feedback (RLHF)
+          are all active areas. The core architecture is being extended with multimodal inputs
+          (images, audio, code), longer context windows, and better tool use.
+        </p>
+
+        <p>
+          But the fundamental idea hasn't changed since 2017: learn a rich representation of
+          language by predicting what comes next. The insight is humble. The consequences have been
+          anything but.
+        </p>
+
+        <!-- COMMENT SECTION CLUTTER -->
+        <div class="comments-section" id="comments">
+          <h2>12 Comments</h2>
+          <div class="comment">
+            <div class="comment-avatar"></div>
+            <div>
+              <div class="comment-meta">@mlresearcher · 3 hours ago</div>
+              <div class="comment-body">Great overview! One small correction — BPE isn't the only tokenization method; SentencePiece and Unigram LM are also widely used.</div>
+            </div>
+          </div>
+          <div class="comment">
+            <div class="comment-avatar"></div>
+            <div>
+              <div class="comment-meta">@curious_dev · 5 hours ago</div>
+              <div class="comment-body">Finally an explainer that doesn't hand-wave the tokenization part. The strawberry example is perfect.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <!-- SIDEBAR CLUTTER — widget should filter this out -->
+    <aside>
+      <div class="sidebar-widget">
+        <h3>Trending Now</h3>
+        <ul>
+          <li>Why Rust is Taking Over Systems Programming</li>
+          <li>Google's TPU v5: A Technical Deep Dive</li>
+          <li>The Hidden Cost of Microservices</li>
+          <li>Kubernetes vs. Serverless in 2025</li>
+        </ul>
+      </div>
+      <div class="sidebar-widget">
+        <h3>Newsletter</h3>
+        <p style="font-size:13px;color:#666;margin-bottom:12px;">
+          Get the week's best tech reads, delivered every Thursday.
+        </p>
+        <input type="email" placeholder="your@email.com"
+               style="width:100%;padding:8px;border:1px solid #ddd;border-radius:6px;font-size:13px;margin-bottom:8px;" />
+        <button style="width:100%;background:#6c63ff;color:#fff;border:none;padding:9px;border-radius:6px;font-size:13px;cursor:pointer;">
+          Subscribe
+        </button>
+      </div>
+      <div class="ad-placeholder">Advertisement</div>
+    </aside>
+  </div>
+
+  <!-- FOOTER CLUTTER -->
+  <footer>
+    <p>© 2025 TechDive Media · <a href="#" style="color:#6c63ff;">Privacy Policy</a> · <a href="#" style="color:#6c63ff;">Terms</a></p>
+  </footer>
+
+  <!-- ✅ PageSummarizer Widget Embed -->
+  <script
+    src="../widget/summarizer.js"
+    data-api-key="demo"
+    data-api-url="http://localhost:8080"
+    async>
+  </script>
+
+</body>
+</html>

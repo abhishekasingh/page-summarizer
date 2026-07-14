@@ -1,0 +1,380 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>PageSummarizer — Demo Pages</title>
+  <meta name="description" content="Live demo pages for the PageSummarizer AI widget. Open any page to see the widget auto-summarize it." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap');
+
+    body {
+      font-family: 'Inter', system-ui, sans-serif;
+      background: #0a0a12;
+      color: #e2e2f0;
+      min-height: 100vh;
+    }
+
+    /* Header */
+    header {
+      text-align: center;
+      padding: 64px 32px 40px;
+    }
+
+    .logo-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(108,99,255,0.12);
+      border: 1px solid rgba(108,99,255,0.3);
+      border-radius: 20px;
+      padding: 6px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      color: #8b85ff;
+      letter-spacing: 0.06em;
+      margin-bottom: 24px;
+    }
+
+    h1 {
+      font-size: clamp(32px, 5vw, 52px);
+      font-weight: 800;
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      margin-bottom: 16px;
+    }
+
+    h1 span {
+      background: linear-gradient(135deg, #6c63ff, #a78bfa, #60a5fa);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    .subtitle {
+      font-size: 16px;
+      color: #7070a0;
+      max-width: 540px;
+      margin: 0 auto 40px;
+      line-height: 1.6;
+    }
+
+    .how-it-works {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: #18181f;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 13px;
+      color: #8888a8;
+      margin-bottom: 16px;
+    }
+
+    .step-pill {
+      background: rgba(108,99,255,0.15);
+      color: #8b85ff;
+      border-radius: 6px;
+      padding: 2px 8px;
+      font-size: 11px;
+      font-weight: 600;
+    }
+
+    /* Demo grid */
+    .demo-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 20px;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 32px 64px;
+    }
+
+    .demo-card {
+      background: #13131e;
+      border: 1px solid rgba(255,255,255,0.07);
+      border-radius: 16px;
+      overflow: hidden;
+      text-decoration: none;
+      color: inherit;
+      transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .demo-card:hover {
+      border-color: rgba(108,99,255,0.4);
+      transform: translateY(-3px);
+      box-shadow: 0 12px 40px rgba(108,99,255,0.12);
+    }
+
+    .card-thumb {
+      height: 140px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 40px;
+      flex-shrink: 0;
+    }
+
+    .card-thumb.tech    { background: linear-gradient(135deg, #1a1a2e, #0f3460); }
+    .card-thumb.travel  { background: linear-gradient(135deg, #1a3a2a, #2d6a4f); }
+    .card-thumb.recipe  { background: linear-gradient(135deg, #3a1a0a, #c1440e); }
+    .card-thumb.opinion { background: linear-gradient(135deg, #1a1230, #2d2460); }
+
+    .card-body { padding: 20px; flex: 1; display: flex; flex-direction: column; gap: 8px; }
+
+    .card-category {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #6c63ff;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #e2e2f0;
+      line-height: 1.3;
+    }
+
+    .card-desc {
+      font-size: 13px;
+      color: #6060a0;
+      line-height: 1.5;
+    }
+
+    .card-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid rgba(255,255,255,0.05);
+      font-size: 12px;
+      color: #4a4a6a;
+    }
+
+    .card-meta-dot { width: 6px; height: 6px; border-radius: 50%; background: #6c63ff; }
+
+    /* Setup section */
+    .setup-section {
+      max-width: 760px;
+      margin: 0 auto 64px;
+      padding: 0 32px;
+    }
+
+    .setup-card {
+      background: #13131e;
+      border: 1px solid rgba(108,99,255,0.2);
+      border-radius: 16px;
+      padding: 28px 32px;
+    }
+
+    .setup-card h2 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 20px;
+      color: #e2e2f0;
+    }
+
+    .setup-steps {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .setup-step {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+    }
+
+    .step-num {
+      width: 26px;
+      height: 26px;
+      background: rgba(108,99,255,0.15);
+      color: #8b85ff;
+      border-radius: 50%;
+      font-size: 12px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .setup-step-content {
+      font-size: 14px;
+      color: #8888a8;
+      line-height: 1.6;
+    }
+
+    .setup-step-content strong { color: #e2e2f0; }
+
+    code {
+      background: rgba(108,99,255,0.1);
+      color: #a78bfa;
+      padding: 2px 6px;
+      border-radius: 4px;
+      font-family: monospace;
+      font-size: 13px;
+    }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      padding: 32px;
+      font-size: 13px;
+      color: #3a3a5a;
+      border-top: 1px solid rgba(255,255,255,0.05);
+    }
+    footer a { color: #6c63ff; text-decoration: none; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo-badge">
+      <svg width="14" height="14" viewBox="0 0 14 14" fill="none">
+        <rect width="14" height="14" rx="4" fill="#6c63ff" fill-opacity="0.3"/>
+        <path d="M3 4.5h8M3 7h5M3 9.5h6" stroke="#8b85ff" stroke-width="1.5" stroke-linecap="round"/>
+      </svg>
+      PageSummarizer Demo
+    </div>
+    <h1>See the Widget <span>Live in Action</span></h1>
+    <p class="subtitle">
+      Open any demo page below. The AI summary widget will automatically appear
+      in the bottom-right corner — no clicks required.
+    </p>
+    <div class="how-it-works">
+      <span class="step-pill">1</span> Open page →
+      <span class="step-pill">2</span> Widget auto-appears →
+      <span class="step-pill">3</span> Gemini summarizes it
+    </div>
+  </header>
+
+  <!-- Demo page cards -->
+  <div class="demo-grid">
+
+    <a href="tech-explainer.html" class="demo-card">
+      <div class="card-thumb tech">🤖</div>
+      <div class="card-body">
+        <div class="card-category">Tech Explainer</div>
+        <div class="card-title">How Large Language Models Actually Work</div>
+        <div class="card-desc">
+          Transformers, tokenization, hallucination, and scaling laws — explained clearly
+          without the buzzwords.
+        </div>
+        <div class="card-meta">
+          <div class="card-meta-dot"></div>
+          ~700 words · Heavy nav + sidebar clutter
+        </div>
+      </div>
+    </a>
+
+    <a href="travel-post.html" class="demo-card">
+      <div class="card-thumb travel">🌸</div>
+      <div class="card-body">
+        <div class="card-category">Travel Guide</div>
+        <div class="card-title">48 Hours in Kyoto: A First-Timer's Guide</div>
+        <div class="card-desc">
+          Practical itinerary covering Fushimi Inari, Arashiyama, Gion, and the tips
+          most guides skip.
+        </div>
+        <div class="card-meta">
+          <div class="card-meta-dot"></div>
+          ~800 words · Breadcrumb + ad + related posts
+        </div>
+      </div>
+    </a>
+
+    <a href="recipe-howto.html" class="demo-card">
+      <div class="card-thumb recipe">🍕</div>
+      <div class="card-body">
+        <div class="card-category">Recipe / How-To</div>
+        <div class="card-title">The Perfect Neapolitan Pizza: Step-by-Step</div>
+        <div class="card-desc">
+          72-hour dough fermentation, San Marzano sauce, and high-heat baking — authentic
+          technique for home cooks.
+        </div>
+        <div class="card-meta">
+          <div class="card-meta-dot"></div>
+          ~750 words · Recipe meta cards + numbered steps
+        </div>
+      </div>
+    </a>
+
+    <a href="opinion-piece.html" class="demo-card">
+      <div class="card-thumb opinion">💡</div>
+      <div class="card-body">
+        <div class="card-category">Opinion</div>
+        <div class="card-title">Why Open Source Won the Infrastructure Wars</div>
+        <div class="card-desc">
+          How collective action economics, transparency, and speed dismantled two decades
+          of proprietary vendor lock-in.
+        </div>
+        <div class="card-meta">
+          <div class="card-meta-dot"></div>
+          ~750 words · Dark theme · Share buttons + comments
+        </div>
+      </div>
+    </a>
+
+  </div>
+
+  <!-- Quick setup guide -->
+  <div class="setup-section">
+    <div class="setup-card">
+      <h2>⚡ Quick Setup (run the demo locally)</h2>
+      <div class="setup-steps">
+        <div class="setup-step">
+          <div class="step-num">1</div>
+          <div class="setup-step-content">
+            <strong>Copy environment config:</strong><br/>
+            <code>cp .env.example .env</code> — then add your <code>GEMINI_API_KEY</code>
+            to the <code>.env</code> file.
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="step-num">2</div>
+          <div class="setup-step-content">
+            <strong>Start the backend API:</strong><br/>
+            <code>cd backend &amp;&amp; pip install -r requirements.txt &amp;&amp; python main.py</code>
+            — runs on <code>http://localhost:8080</code>
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="step-num">3</div>
+          <div class="setup-step-content">
+            <strong>Serve the demo pages:</strong><br/>
+            From the project root: <code>python -m http.server 3000</code> — then open
+            <code>http://localhost:3000/demo/</code> in your browser.
+          </div>
+        </div>
+        <div class="setup-step">
+          <div class="step-num">4</div>
+          <div class="setup-step-content">
+            <strong>Open any demo page.</strong> The widget appears automatically in the
+            bottom-right corner within a second or two.
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>
+      PageSummarizer · Open Source ·
+      <a href="https://github.com/your-org/page-summarizer">GitHub</a> ·
+      <a href="../README.md">README</a>
+    </p>
+  </footer>
+
+</body>
+</html>

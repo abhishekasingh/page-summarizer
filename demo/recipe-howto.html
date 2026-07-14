@@ -1,0 +1,487 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>The Perfect Neapolitan Pizza: A Step-by-Step Guide — KitchenCraft</title>
+  <meta name="description" content="Learn how to make authentic Neapolitan pizza at home, from 72-hour dough to the right tomato sauce and high-heat bake." />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #fffbf7;
+      color: #1a1a1a;
+      line-height: 1.75;
+    }
+
+    /* Nav */
+    nav {
+      background: #c1440e;
+      padding: 0 32px;
+      height: 58px;
+      display: flex;
+      align-items: center;
+      gap: 28px;
+    }
+    nav .logo { font-size: 20px; font-weight: 700; color: #fff; text-decoration: none; font-family: sans-serif; letter-spacing: -0.02em; }
+    nav a { color: rgba(255,255,255,0.75); text-decoration: none; font-size: 14px; font-family: sans-serif; }
+    nav a:hover { color: #fff; }
+    .nav-right { margin-left: auto; display: flex; gap: 16px; align-items: center; }
+    .nav-search {
+      background: rgba(255,255,255,0.15);
+      border: 1px solid rgba(255,255,255,0.3);
+      border-radius: 20px;
+      padding: 6px 16px;
+      color: #fff;
+      font-size: 13px;
+      font-family: sans-serif;
+      outline: none;
+    }
+    .nav-search::placeholder { color: rgba(255,255,255,0.6); }
+
+    /* Breadcrumb */
+    .breadcrumb {
+      padding: 10px 32px;
+      font-size: 12px;
+      color: #aaa;
+      font-family: sans-serif;
+      background: #fff;
+      border-bottom: 1px solid #f0ebe4;
+    }
+    .breadcrumb a { color: #c1440e; text-decoration: none; }
+    .breadcrumb span { margin: 0 6px; }
+
+    /* Layout */
+    .wrapper {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 48px 32px;
+      display: grid;
+      grid-template-columns: 1fr 270px;
+      gap: 56px;
+    }
+
+    /* Article */
+    article { min-width: 0; }
+
+    .cat-tag {
+      font-family: sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: #c1440e;
+      margin-bottom: 12px;
+    }
+
+    h1 { font-size: clamp(26px, 4vw, 40px); line-height: 1.2; margin-bottom: 14px; color: #111; }
+
+    .intro { font-size: 18px; color: #555; font-style: italic; margin-bottom: 20px; }
+
+    .byline {
+      font-family: sans-serif;
+      font-size: 13px;
+      color: #999;
+      margin-bottom: 28px;
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+    .byline img { width: 30px; height: 30px; border-radius: 50%; background: #f0e0d8; display: block; }
+    .byline-sep { color: #ddd; }
+
+    .hero-image {
+      width: 100%;
+      height: 300px;
+      background: linear-gradient(135deg, #c1440e 0%, #e07b4a 60%, #f4c38c 100%);
+      border-radius: 14px;
+      margin-bottom: 32px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: rgba(255,255,255,0.35);
+      font-size: 13px;
+      font-family: sans-serif;
+    }
+
+    /* Recipe meta card */
+    .recipe-meta {
+      background: #fff9f5;
+      border: 1px solid #f0ddd4;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 32px;
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 12px;
+      font-family: sans-serif;
+    }
+    .recipe-meta-item { text-align: center; }
+    .recipe-meta-item .label { font-size: 10px; text-transform: uppercase; letter-spacing: 0.08em; color: #aaa; margin-bottom: 4px; }
+    .recipe-meta-item .value { font-size: 15px; font-weight: 700; color: #c1440e; }
+
+    h2 { font-size: 22px; color: #111; margin: 32px 0 12px; }
+    h3 { font-size: 18px; color: #333; margin: 22px 0 8px; }
+    p { font-size: 16px; margin-bottom: 16px; }
+
+    /* Ingredients */
+    .ingredients {
+      background: #fff;
+      border: 1px solid #f0e8e0;
+      border-radius: 10px;
+      padding: 20px 24px;
+      margin: 20px 0;
+    }
+    .ingredients h3 { margin-top: 0; color: #c1440e; font-size: 16px; }
+    .ingredients ul {
+      list-style: none;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6px 20px;
+      margin-top: 10px;
+    }
+    .ingredients ul li {
+      font-size: 14px;
+      color: #444;
+      padding: 5px 0;
+      border-bottom: 1px solid #f8f0ea;
+      font-family: sans-serif;
+    }
+    .ingredients ul li strong { color: #111; }
+
+    /* Steps */
+    .step {
+      display: flex;
+      gap: 16px;
+      margin: 20px 0;
+      align-items: flex-start;
+    }
+    .step-number {
+      width: 32px;
+      height: 32px;
+      background: #c1440e;
+      color: #fff;
+      border-radius: 50%;
+      font-family: sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+    .step-content { flex: 1; }
+    .step-content h4 { font-size: 15px; color: #111; margin-bottom: 6px; font-family: sans-serif; }
+    .step-content p { font-size: 15px; margin-bottom: 0; }
+
+    /* Tip box */
+    .tip {
+      background: #fff9e6;
+      border: 1px solid #ffe4a0;
+      border-radius: 10px;
+      padding: 14px 18px;
+      margin: 20px 0;
+      font-size: 14px;
+      font-family: sans-serif;
+      color: #7a6000;
+    }
+    .tip strong { color: #c1440e; }
+
+    /* Sidebar */
+    aside { font-family: sans-serif; }
+    .sw { background: #fff; border: 1px solid #f0e8e0; border-radius: 10px; padding: 18px; margin-bottom: 20px; }
+    .sw h3 { font-size: 11px; text-transform: uppercase; letter-spacing: 0.08em; color: #bbb; margin-bottom: 12px; }
+    .sw ul { list-style: none; }
+    .sw ul li { padding: 7px 0; border-bottom: 1px solid #faf5f0; font-size: 13px; color: #666; cursor: pointer; }
+    .sw ul li:hover { color: #c1440e; }
+    .rating-stars { color: #f59e0b; margin-bottom: 8px; font-size: 18px; }
+    .rating-count { font-size: 12px; color: #aaa; }
+
+    /* Print button clutter */
+    .print-btn {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: #f5f0ea; border: 1px solid #e0d8d0;
+      border-radius: 8px; padding: 8px 16px;
+      font-size: 13px; cursor: pointer; margin: 24px 0;
+      color: #666; font-family: sans-serif;
+    }
+
+    /* Comments */
+    .comments { margin-top: 48px; padding-top: 32px; border-top: 1px solid #f0e8e0; font-family: sans-serif; }
+    .comments h2 { font-size: 20px; margin-bottom: 20px; }
+    .cmt { display: flex; gap: 12px; margin-bottom: 20px; }
+    .cmt-av { width: 34px; height: 34px; border-radius: 50%; background: #f8e8e0; flex-shrink: 0; }
+    .cmt-body { font-size: 13px; color: #666; line-height: 1.6; }
+    .cmt-meta { font-size: 11px; color: #aaa; margin-bottom: 4px; }
+
+    footer {
+      background: #1a0a00;
+      color: #9e8070;
+      text-align: center;
+      padding: 24px;
+      font-family: sans-serif;
+      font-size: 13px;
+      margin-top: 64px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <a href="#" class="logo">KitchenCraft</a>
+    <a href="#">Recipes</a>
+    <a href="#">Techniques</a>
+    <a href="#">Equipment</a>
+    <a href="#">Videos</a>
+    <div class="nav-right">
+      <input type="search" class="nav-search" placeholder="Search recipes…" />
+    </div>
+  </nav>
+
+  <div class="breadcrumb">
+    <a href="#">Home</a><span>›</span>
+    <a href="#">Recipes</a><span>›</span>
+    <a href="#">Pizza & Flatbreads</a><span>›</span>
+    Neapolitan Pizza
+  </div>
+
+  <div class="wrapper">
+    <main>
+      <article>
+        <div class="cat-tag">Pizza · Italian · Intermediate</div>
+        <h1>The Perfect Neapolitan Pizza: A Complete Step-by-Step Guide</h1>
+        <p class="intro">
+          Authentic Neapolitan pizza requires just four dough ingredients, a 72-hour ferment, 
+          and a searingly hot oven. The result is a crust that's simultaneously crisp and chewy, 
+          with a flavour nothing like delivery.
+        </p>
+        <div class="byline">
+          <div style="width:30px;height:30px;border-radius:50%;background:linear-gradient(135deg,#c1440e,#f4a261);flex-shrink:0;"></div>
+          <span>Chef <strong>Marco Ferrante</strong></span>
+          <span class="byline-sep">·</span>
+          <span>Updated June 2025</span>
+          <span class="byline-sep">·</span>
+          <span>12 min read</span>
+        </div>
+
+        <div class="hero-image">[ Pizza out of wood-fired oven — hero image ]</div>
+
+        <div class="recipe-meta">
+          <div class="recipe-meta-item">
+            <div class="label">Prep Time</div>
+            <div class="value">30 min</div>
+          </div>
+          <div class="recipe-meta-item">
+            <div class="label">Ferment</div>
+            <div class="value">72 hours</div>
+          </div>
+          <div class="recipe-meta-item">
+            <div class="label">Cook Time</div>
+            <div class="value">90 sec</div>
+          </div>
+          <div class="recipe-meta-item">
+            <div class="label">Serves</div>
+            <div class="value">4 pizzas</div>
+          </div>
+        </div>
+
+        <div class="rating-stars">★★★★★</div>
+        <div class="rating-count">4.9 out of 5 · 847 ratings</div>
+
+        <button class="print-btn">🖨 Print recipe</button>
+
+        <p>
+          Neapolitan pizza has a Protected Designation of Origin (PDO) status in Europe and
+          the Associazione Verace Pizza Napoletana (AVPN) has codified exactly how it should
+          be made. This guide follows those principles closely while adapting for the home cook
+          who doesn't own a wood-fired oven. The secrets are: a long, cold fermentation; the
+          right flour; a screaming-hot oven; and restraint with toppings.
+        </p>
+
+        <h2>The Dough</h2>
+
+        <p>
+          Neapolitan dough is strictly four ingredients: flour, water, salt, and yeast. No olive
+          oil in the dough (that's focaccia). No sugar (that accelerates browning artificially).
+          The magic comes entirely from long fermentation, which develops complex flavour and
+          the characteristic open crumb structure.
+        </p>
+
+        <div class="ingredients">
+          <h3>Dough — makes 4 × 280g balls</h3>
+          <ul>
+            <li><strong>1kg</strong> 00 flour (or bread flour)</li>
+            <li><strong>620ml</strong> cold water (62% hydration)</li>
+            <li><strong>28g</strong> fine sea salt</li>
+            <li><strong>1g</strong> active dry yeast (or 3g fresh)</li>
+            <li><strong>—</strong> Semolina for dusting</li>
+            <li><strong>—</strong> Extra flour for shaping</li>
+          </ul>
+        </div>
+
+        <h3>Steps: Making and Fermenting the Dough</h3>
+
+        <div class="step">
+          <div class="step-number">1</div>
+          <div class="step-content">
+            <h4>Dissolve salt and yeast separately</h4>
+            <p>Dissolve the salt in the water, then add the yeast. Don't dissolve them together — salt inhibits yeast activity. The water should be cold, around 16–18°C, to keep fermentation slow and controlled.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">2</div>
+          <div class="step-content">
+            <h4>Mix flour and water</h4>
+            <p>Add three-quarters of the flour to a large bowl, pour in the water mixture, and stir until a shaggy mass forms. Add the remaining flour gradually, mixing by hand until no dry flour remains. The dough will feel quite sticky — resist adding more flour.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">3</div>
+          <div class="step-content">
+            <h4>Knead until smooth (10–15 minutes)</h4>
+            <p>Turn onto a work surface and knead using the stretch-and-fold method: stretch the dough away from you, fold it back, rotate 90 degrees, repeat. After 10–15 minutes, the dough should be smooth, slightly tacky, and spring back when poked.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">4</div>
+          <div class="step-content">
+            <h4>Bulk fermentation at room temperature (2 hours)</h4>
+            <p>Cover with a damp cloth and leave at room temperature (21°C) for 2 hours. Every 30 minutes, perform a set of 4 coil folds — this builds gluten structure without kneading.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">5</div>
+          <div class="step-content">
+            <h4>Divide, ball, and cold ferment (48–72 hours)</h4>
+            <p>Divide the dough into four 280g portions. Shape each into a tight ball by pulling the surface taut, then pinching the bottom. Place in lightly oiled airtight containers (one ball per container) and refrigerate for 48–72 hours. The longer, the better.</p>
+          </div>
+        </div>
+
+        <div class="tip">
+          <strong>Pro tip:</strong> 72-hour cold ferment produces noticeably more complex flavour than 48 hours. If you only have 24 hours, increase the yeast to 3g and ferment at room temperature for the full time — but the result won't be quite the same.
+        </div>
+
+        <h2>The Sauce</h2>
+
+        <p>
+          Authentic Neapolitan sauce is uncooked — it cooks in the oven. Use San Marzano DOP
+          tomatoes (the variety makes a real difference: sweeter, less acidic, lower water content).
+          Crush them by hand into a bowl, season with salt and a drizzle of olive oil, and that's it.
+          No garlic, no herbs, no cooking.
+        </p>
+
+        <div class="ingredients">
+          <h3>Sauce — enough for 4 pizzas</h3>
+          <ul>
+            <li><strong>400g</strong> San Marzano DOP tomatoes</li>
+            <li><strong>1 tsp</strong> fine sea salt</li>
+            <li><strong>1 tbsp</strong> extra-virgin olive oil</li>
+            <li><strong>—</strong> Fresh basil (add post-bake)</li>
+          </ul>
+        </div>
+
+        <h2>Shaping and Baking</h2>
+
+        <div class="step">
+          <div class="step-number">6</div>
+          <div class="step-content">
+            <h4>Remove dough 2 hours before baking</h4>
+            <p>Cold dough is stiff and tears. Take each ball from the fridge and let it come to room temperature for 2 hours before shaping. The dough should feel pillowy and relaxed.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">7</div>
+          <div class="step-content">
+            <h4>Shape by hand — never use a rolling pin</h4>
+            <p>Dust a work surface with semolina. Place a dough ball in the centre and press gently from the middle outwards, leaving a 2cm border for the crust. Lift and rotate, letting gravity stretch the base to 30cm. A rolling pin degasses the dough and kills the airy texture.</p>
+          </div>
+        </div>
+
+        <div class="step">
+          <div class="step-number">8</div>
+          <div class="step-content">
+            <h4>Bake in the hottest possible oven</h4>
+            <p>Place a pizza stone or baking steel in the top third of your oven and preheat on maximum (usually 250–280°C) for at least 45 minutes. Transfer the topped pizza using a floured peel, bake for 6–8 minutes until the crust blisters and the cheese is bubbling. If you own an Ooni or similar pizza oven reaching 450°C, you're looking at 90 seconds.</p>
+          </div>
+        </div>
+
+        <div class="tip">
+          <strong>Home oven tip:</strong> If your oven has a broil/grill function, switch it on for the last 60 seconds of baking. This creates the characteristic leopard-spotting char that defines an authentic Neapolitan crust.
+        </div>
+
+        <p>
+          Remove from the oven, add fresh basil leaves immediately (they wilt slightly from
+          residual heat, which is intentional), drizzle with a thread of your best olive oil, and eat
+          within two minutes. Neapolitan pizza is designed to be eaten standing up, immediately.
+        </p>
+
+        <div class="comments">
+          <h2>23 Comments</h2>
+          <div class="cmt">
+            <div class="cmt-av"></div>
+            <div>
+              <div class="cmt-meta">@homecook_anna · 1 day ago</div>
+              <div class="cmt-body">The 72-hour ferment is a game changer. First time my pizza actually tasted like something from Naples.</div>
+            </div>
+          </div>
+          <div class="cmt">
+            <div class="cmt-av"></div>
+            <div>
+              <div class="cmt-meta">@pizza_nerd · 2 days ago</div>
+              <div class="cmt-body">Important note: the 62% hydration is already quite high for beginners. Start at 58% if you've never worked with wet dough before.</div>
+            </div>
+          </div>
+        </div>
+      </article>
+    </main>
+
+    <aside>
+      <div class="sw">
+        <h3>Popular Recipes</h3>
+        <ul>
+          <li>Classic Tiramisu (Original)</li>
+          <li>Perfect French Omelette</li>
+          <li>Sourdough: Full Beginner Guide</li>
+          <li>Carbonara — No Cream!</li>
+        </ul>
+      </div>
+      <div class="sw">
+        <h3>Equipment in This Recipe</h3>
+        <ul>
+          <li>Pizza stone or baking steel</li>
+          <li>Kitchen scale (essential)</li>
+          <li>Pizza peel</li>
+          <li>Airtight dough containers</li>
+        </ul>
+      </div>
+      <div style="background:#f5f0ea;border-radius:10px;height:200px;display:flex;align-items:center;justify-content:center;color:#ccc;font-size:12px;font-family:sans-serif;border:1px dashed #ddd;margin-bottom:20px;">Advertisement</div>
+      <div class="sw">
+        <h3>Recipe Newsletter</h3>
+        <p style="font-size:13px;color:#888;margin-bottom:10px;">One tested recipe every week.</p>
+        <input type="email" placeholder="your@email.com" style="width:100%;padding:8px;border:1px solid #e8ddd4;border-radius:6px;font-size:13px;margin-bottom:8px;" />
+        <button style="width:100%;background:#c1440e;color:#fff;border:none;padding:9px;border-radius:6px;font-size:13px;cursor:pointer;">Subscribe</button>
+      </div>
+    </aside>
+  </div>
+
+  <footer>
+    © 2025 KitchenCraft · <a href="#" style="color:#c1440e;">Privacy</a> · <a href="#" style="color:#c1440e;">Contact</a>
+  </footer>
+
+  <!-- ✅ PageSummarizer Widget Embed -->
+  <script
+    src="../widget/summarizer.js"
+    data-api-key="demo"
+    data-api-url="http://localhost:8080"
+    async>
+  </script>
+
+</body>
+</html>
